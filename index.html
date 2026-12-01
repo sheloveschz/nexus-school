@@ -45,7 +45,7 @@ main{max-width:620px;margin:0 auto}.top{display:flex;justify-content:space-betwe
 <div id="editRows"></div>
 <button class="action primary" id="saveBtn" style="width:100%;margin-top:10px">Сохранить изменения</button>
 </section>
-<div class="footer">NEXUS SCHOOL · MADE FOR 10А</div>
+<div class="footer">NEXUS SCHOOL · VERSION 1.1 · MADE FOR 10А</div>
 </main>
 <script>
 const daysRu=['ПН','ВТ','СР','ЧТ','ПТ','СБ','ВС'];
@@ -67,17 +67,90 @@ function save(){localStorage.setItem('nexus_school_v1',JSON.stringify(data))}
 function minutes(s){let [h,m]=s.split(':').map(Number);return h*60+m}
 function nowMinutes(){let d=new Date();return d.getHours()*60+d.getMinutes()+d.getSeconds()/60}
 function fmt(n){return String(Math.floor(n)).padStart(2,'0')}
-function renderDays(){ $('days').innerHTML='';daysRu.slice(0,5).forEach((d,i)=>{let b=document.createElement('button');b.textContent=d;b.className=i===selected?'active':'';b.onclick=()=>{selected=i;render()};$('days').append(b)})}
+function renderDays(){
+$('days').innerHTML='';
+const realDay=new Date().getDay();
+const todayIndex=realDay===0?6:realDay-1;
+daysRu.slice(0,5).forEach((d,i)=>{
+let b=document.createElement('button');
+b.textContent=d+(i===todayIndex?' ·':'');
+b.title=i===todayIndex?'Сегодня':fullDays[i];
+b.className=i===selected?'active':'';
+if(i===todayIndex)b.style.boxShadow='inset 0 -3px 0 #71f0a2';
+b.onclick=()=>{selected=i;render()};
+$('days').append(b)
+})
+}
 function renderEditor(){ $('editRows').innerHTML='';data[selected].forEach((item,i)=>{let row=document.createElement('div');row.className='editrow';let a=document.createElement('input');a.value=item[0];a.placeholder='Предмет';a.dataset.i=i;a.dataset.k=0;let b=document.createElement('input');b.value=item[1];b.placeholder='Каб.';b.dataset.i=i;b.dataset.k=1;row.append(a,b);$('editRows').append(row)})}
 function render(){
-renderDays();$('dayName').textContent=fullDays[selected];$('dateLabel').textContent=new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
-let lessons=data[selected],times=selected===0||selected===3?timesA:timesB,now=nowMinutes(),idx=times.findIndex(t=>now>=minutes(t[0])&&now<minutes(t[1]));
-let next=idx>=0?idx+1:times.findIndex(t=>now<minutes(t[0]));
-if(idx>=0){let t=times[idx],start=minutes(t[0]),end=minutes(t[1]),pct=Math.max(0,Math.min(100,(now-start)/(end-start)*100)),left=Math.max(0,Math.ceil(end-now));$('status').textContent='СЕЙЧАС ИДЁТ УРОК '+(idx+1);$('currentSubject').textContent=lessons[idx]?.[0]||'Урок';$('currentMeta').textContent=t[0]+' — '+t[1]+(lessons[idx]?.[1]?' · каб. '+lessons[idx][1]:'');$('progressLabel').textContent='Прогресс урока';$('percent').textContent=Math.floor(pct)+'%';$('bar').style.width=pct+'%';$('remaining').textContent=left+' мин';$('remainingLabel').textContent='до конца урока';}
-else if(next>=0){let t=times[next],wait=Math.max(0,Math.ceil(minutes(t[0])-now));$('status').textContent='СЛЕДУЮЩИЙ УРОК · '+(next+1);$('currentSubject').textContent=lessons[next]?.[0]||'Урок';$('currentMeta').textContent='Начало в '+t[0]+(lessons[next]?.[1]?' · каб. '+lessons[next][1]:'');$('progressLabel').textContent='До начала';$('percent').textContent='—';$('bar').style.width='0%';$('remaining').textContent=wait+' мин';$('remainingLabel').textContent='до начала урока';}
-else{$('status').textContent='УРОКИ ЗАВЕРШЕНЫ';$('currentSubject').textContent='Можно отдыхать';$('currentMeta').textContent='На сегодня занятия закончились';$('progressLabel').textContent='Учебный день';$('percent').textContent='100%';$('bar').style.width='100%';$('remaining').textContent='✓';$('remainingLabel').textContent='до завтра';}
-$('upcoming').innerHTML='';let start=idx>=0?idx+1:Math.max(0,next);let shown=0;for(let i=start;i<lessons.length&&shown<2;i++){let t=times[i],el=document.createElement('div');el.className='lesson';el.innerHTML='<div class="num">'+(i+1)+'</div><div class="lessoninfo"><div class="lessonname"></div><div class="lessonmeta"></div></div>';el.querySelector('.lessonname').textContent=lessons[i][0]||'Урок';el.querySelector('.lessonmeta').textContent=t[0]+'–'+t[1]+(lessons[i][1]?' · каб. '+lessons[i][1]:'');$('upcoming').append(el);shown++}
-if(!shown){$('upcoming').innerHTML='<div class="empty">Больше уроков на сегодня нет</div>'}
+renderDays();
+$('dayName').textContent=fullDays[selected];
+$('dateLabel').textContent=new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
+const realDay=new Date().getDay();
+const todayIndex=realDay===0?6:realDay-1;
+const lessons=data[selected],times=selected===0||selected===3?timesA:timesB;
+const isToday=selected===todayIndex;
+const now=nowMinutes();
+let idx=-1,next=0;
+
+if(isToday){
+idx=times.findIndex(t=>now>=minutes(t[0])&&now<minutes(t[1]));
+next=idx>=0?idx+1:times.findIndex(t=>now<minutes(t[0]));
+}
+if(!isToday){
+const label=selected>todayIndex?'ПРЕДСТОЯЩЕЕ РАСПИСАНИЕ':'РАСПИСАНИЕ ЗА ПРОШЕДШИЙ ДЕНЬ';
+$('status').textContent=label;
+$('currentSubject').textContent=selected>todayIndex?'План на '+fullDays[selected].toLowerCase():'Занятия '+fullDays[selected].toLowerCase()+' завершены';
+$('currentMeta').textContent='Выбран другой день — здесь показано его расписание';
+$('progressLabel').textContent='Расписание';
+$('percent').textContent=lessons.length+' уроков';
+$('bar').style.width='0%';
+$('remaining').textContent='—';
+$('remainingLabel').textContent='текущий урок показывается только для сегодняшнего дня';
+}else if(idx>=0){
+let t=times[idx],start=minutes(t[0]),end=minutes(t[1]),pct=Math.max(0,Math.min(100,(now-start)/(end-start)*100)),left=Math.max(0,Math.ceil(end-now));
+$('status').textContent='СЕЙЧАС ИДЁТ УРОК '+(idx+1);
+$('currentSubject').textContent=lessons[idx]?.[0]||'Урок';
+$('currentMeta').textContent=t[0]+' — '+t[1]+(lessons[idx]?.[1]?' · каб. '+lessons[idx][1]:'');
+$('progressLabel').textContent='Прогресс урока';
+$('percent').textContent=Math.floor(pct)+'%';
+$('bar').style.width=pct+'%';
+$('remaining').textContent=left+' мин';
+$('remainingLabel').textContent='до конца урока';
+}else if(next>=0){
+let t=times[next],wait=Math.max(0,Math.ceil(minutes(t[0])-now));
+$('status').textContent='СЛЕДУЮЩИЙ УРОК · '+(next+1);
+$('currentSubject').textContent=lessons[next]?.[0]||'Урок';
+$('currentMeta').textContent='Начало в '+t[0]+(lessons[next]?.[1]?' · каб. '+lessons[next][1]:'');
+$('progressLabel').textContent='До начала';
+$('percent').textContent='—';
+$('bar').style.width='0%';
+$('remaining').textContent=wait+' мин';
+$('remainingLabel').textContent='до начала урока';
+}else{
+$('status').textContent='УРОКИ ЗАВЕРШЕНЫ';
+$('currentSubject').textContent='Можно отдыхать';
+$('currentMeta').textContent='На сегодня занятия закончились';
+$('progressLabel').textContent='Учебный день';
+$('percent').textContent='100%';
+$('bar').style.width='100%';
+$('remaining').textContent='✓';
+$('remainingLabel').textContent='до завтра';
+}
+$('upcoming').innerHTML='';
+let startIndex;
+if(!isToday)startIndex=0;
+else startIndex=idx>=0?idx+1:Math.max(0,next);
+let shown=0;
+for(let i=startIndex;i<lessons.length&&shown<2;i++){
+let t=times[i],el=document.createElement('div');
+el.className='lesson';
+el.innerHTML='<div class="num">'+(i+1)+'</div><div class="lessoninfo"><div class="lessonname"></div><div class="lessonmeta"></div></div>';
+el.querySelector('.lessonname').textContent=lessons[i][0]||'Урок';
+el.querySelector('.lessonmeta').textContent=t[0]+'–'+t[1]+(lessons[i][1]?' · каб. '+lessons[i][1]:'');
+$('upcoming').append(el);shown++;
+}
+if(!shown)$('upcoming').innerHTML='<div class="empty">Больше уроков на сегодня нет</div>';
 renderEditor();
 }
 $('editToggle').onclick=()=>{$('editor').classList.toggle('open');$('editToggle').textContent=$('editor').classList.contains('open')?'✕ Закрыть редактор':'✎ Изменить расписание'};
