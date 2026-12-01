@@ -74,6 +74,18 @@ main{max-width:620px;margin:0 auto}
 .swatch{width:38px;height:38px;border-radius:50%;border:3px solid transparent;box-shadow:0 0 0 1px var(--line);padding:0}
 .swatch.active{outline:2px solid var(--white);outline-offset:3px}
 .setting-note{font-size:12px;color:var(--muted);line-height:1.45;margin-top:12px}
+
+
+.notification-card{margin-top:14px}
+.notification-option{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.notification-option:last-of-type{border-bottom:0}
+.notification-option input{width:20px;height:20px;accent-color:var(--green)}
+.notification-status{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:13px;background:var(--panel);font-size:12px;line-height:1.5;color:var(--muted)}
+.notification-status.good{color:var(--green)}
+.notification-status.warn{color:var(--orange)}
+.notification-actions{display:flex;gap:9px;margin-top:12px}
+.notification-actions button{flex:1}
+
 </style>
 </head>
 <body><main>
@@ -124,6 +136,9 @@ main{max-width:620px;margin:0 auto}
 </div>
 <button class="action primary" id="saveBtn" style="width:100%;margin-top:4px" type="button">Сохранить изменения</button>
 </section>
+
+<section class="card settings-card" id="settingsCard">
+  <div class="cloudline"><div><div class="eyebrow">NEXUS CUSTOMIZATION</div><h2 style="margin:7px 0 0;font-size:19px">Оформление</h2></div><span class="cloudbadge">НАСТРОЙКИ</span></div>
   <div class="setting-label">ТЕМА</div>
   <div class="settings-grid">
     <button class="theme-choice active" type="button" data-theme-choice="dark">🌙 Тёмная</button>
@@ -138,6 +153,21 @@ main{max-width:620px;margin:0 auto}
     <button class="swatch" type="button" data-accent="pink" aria-label="Розовый" title="Розовый" style="background:#ff8fc7"></button>
   </div>
   <div class="setting-note">Настройки сохраняются на этом устройстве и не меняют расписание или данные облака.</div>
+</section>
+
+
+<section class="card notification-card" id="notificationsCard">
+  <div class="cloudline"><div><div class="eyebrow">NEXUS NOTIFICATIONS</div><h2 style="margin:7px 0 0;font-size:19px">Уведомления</h2></div><span class="cloudbadge" id="notificationBadge">НЕ НАСТРОЕНО</span></div>
+  <p class="hint" style="margin:12px 0 4px">Выбери, о каких событиях напоминать. Эти настройки сохраняются на этом устройстве.</p>
+  <label class="notification-option"><span>За 5 минут до урока</span><input id="notifyBefore" type="checkbox" checked></label>
+  <label class="notification-option"><span>В начале урока</span><input id="notifyStart" type="checkbox" checked></label>
+  <label class="notification-option"><span>В конце урока</span><input id="notifyEnd" type="checkbox"></label>
+  <div class="notification-status" id="notificationStatus" role="status" aria-live="polite">Для настоящих уведомлений при закрытом сайте нужно разрешение iPhone, Push-подписка и серверная отправка через Supabase. Сейчас подготовим разрешение.</div>
+  <div class="notification-actions">
+    <button class="action primary" id="enableNotifications" type="button">Подготовить уведомления</button>
+    <button class="action" id="checkNotifications" type="button">Проверить</button>
+  </div>
+  <p class="hint" style="margin:10px 0 0">Важно: на iPhone открой NEXUS SCHOOL с иконки на экране «Домой». Пока серверная часть не подключена, уведомления об уроках ещё не отправляются.</p>
 </section>
 
 <div class="footer">NEXUS SCHOOL · VERSION 3.0 · DYNAMIC SCHEDULE</div>
@@ -254,30 +284,31 @@ function render(){
   const now=nowMinutes();
   if(isToday&&isSchoolDay){
     idx=times.findIndex((t,i)=>i<lessons.length&&now>=minutes(t[0])&&now<minutes(t[1]));
-        next=times.findIndex((t,i)=>i<lessons.length&&minutes(t[0])>now);
+    next=idx>=0?idx+1:times.findIndex((t,i)=>i<lessons.length&&now<minutes(t[0]));
   }
-  if(isToday&&isSchoolDay){
-    if(idx>=0){
-      const t=times[idx],start=minutes(t[0]),end=minutes(t[1]);
-      const pct=Math.min(100,Math.max(0,(now-start)/(end-start)*100));
-      const left=Math.max(0,Math.ceil(end-now));
-      $('status').textContent='СЕЙЧАС ИДЁТ УРОК '+(idx+1);$('currentSubject').textContent=lessons[idx]?.[0]||'Урок';
-      $('currentMeta').textContent=t[0]+' — '+t[1]+(lessons[idx]?.[1]?' · каб. '+lessons[idx][1]:'');
-      $('progressLabel').textContent='Прогресс урока';$('percent').textContent=Math.floor(pct)+'%';$('bar').style.width=pct+'%';$('remaining').textContent=left+' мин';$('remainingLabel').textContent='до конца урока';
-    }else if(next>=0){
-      const t=times[next],wait=Math.max(0,Math.ceil(minutes(t[0])-now));
-      $('status').textContent='СЛЕДУЮЩИЙ УРОК · '+(next+1);$('currentSubject').textContent=lessons[next]?.[0]||'Урок';
-      $('currentMeta').textContent='Начало в '+t[0]+(lessons[next]?.[1]?' · каб. '+lessons[next][1]:'');
-      $('progressLabel').textContent='До начала';$('percent').textContent='—';$('bar').style.width='0%';$('remaining').textContent=wait+' мин';$('remainingLabel').textContent='до начала урока';
-    }else{
-      $('status').textContent='УРОКИ ЗАВЕРШЕНЫ';$('currentSubject').textContent='Можно отдыхать';$('currentMeta').textContent='На сегодня занятия закончились';
-      $('progressLabel').textContent='Учебный день';$('percent').textContent='100%';$('bar').style.width='100%';$('remaining').textContent='✓';$('remainingLabel').textContent='до завтра';
-    }
+  if(!isSchoolDay||!lessons.length){
+    $('status').textContent='НЕТ ЗАНЯТИЙ';
+    $('currentSubject').textContent='На этот день уроков нет';
+    $('currentMeta').textContent=hasOverride(selectedDate)?'Для этой даты сохранено пустое расписание':'В недельном шаблоне на этот день нет занятий';
+    $('progressLabel').textContent='Расписание';$('percent').textContent='—';$('bar').style.width='0%';$('remaining').textContent='—';$('remainingLabel').textContent='выходной день';
+  }else if(!isToday){
+    $('status').textContent=hasOverride(selectedDate)?'ИЗМЕНЁННОЕ РАСПИСАНИЕ':'ОБЫЧНОЕ РАСПИСАНИЕ';
+    $('currentSubject').textContent='План на '+fullDays[selected].toLowerCase();
+    $('currentMeta').textContent=lessons.length+' уроков · '+(hasOverride(selectedDate)?'есть изменения на эту дату':'по недельному шаблону');
+    $('progressLabel').textContent='Расписание';$('percent').textContent=lessons.length+' уроков';$('bar').style.width='0%';$('remaining').textContent='—';$('remainingLabel').textContent='текущий урок показывается для сегодняшней даты';
+  }else if(idx>=0){
+    const t=times[idx],start=minutes(t[0]),end=minutes(t[1]),pct=Math.max(0,Math.min(100,(now-start)/(end-start)*100)),left=Math.max(0,Math.ceil(end-now));
+    $('status').textContent='СЕЙЧАС ИДЁТ УРОК '+(idx+1);$('currentSubject').textContent=lessons[idx]?.[0]||'Урок';
+    $('currentMeta').textContent=t[0]+' — '+t[1]+(lessons[idx]?.[1]?' · каб. '+lessons[idx][1]:'');
+    $('progressLabel').textContent='Прогресс урока';$('percent').textContent=Math.floor(pct)+'%';$('bar').style.width=pct+'%';$('remaining').textContent=left+' мин';$('remainingLabel').textContent='до конца урока';
+  }else if(next>=0){
+    const t=times[next],wait=Math.max(0,Math.ceil(minutes(t[0])-now));
+    $('status').textContent='СЛЕДУЮЩИЙ УРОК · '+(next+1);$('currentSubject').textContent=lessons[next]?.[0]||'Урок';
+    $('currentMeta').textContent='Начало в '+t[0]+(lessons[next]?.[1]?' · каб. '+lessons[next][1]:'');
+    $('progressLabel').textContent='До начала';$('percent').textContent='—';$('bar').style.width='0%';$('remaining').textContent=wait+' мин';$('remainingLabel').textContent='до начала урока';
   }else{
-    $('status').textContent=isSchoolDay?'РАСПИСАНИЕ НА ВЫБРАННУЮ ДАТУ':'ВЫХОДНОЙ';
-    $('currentSubject').textContent=isSchoolDay?'Выбран другой день':'Можно отдыхать';
-    $('currentMeta').textContent=isSchoolDay?'Текущее время не применяется к выбранной дате':'На этот день занятий нет';
-    $('progressLabel').textContent='Учебный день';$('percent').textContent='—';$('bar').style.width='0%';$('remaining').textContent='—';$('remainingLabel').textContent='';
+    $('status').textContent='УРОКИ ЗАВЕРШЕНЫ';$('currentSubject').textContent='Можно отдыхать';$('currentMeta').textContent='На сегодня занятия закончились';
+    $('progressLabel').textContent='Учебный день';$('percent').textContent='100%';$('bar').style.width='100%';$('remaining').textContent='✓';$('remainingLabel').textContent='до завтра';
   }
   $('upcoming').innerHTML='';
   let startIndex=isToday?(idx>=0?idx+1:Math.max(0,next)):0;
@@ -373,6 +404,67 @@ $('syncBtn').onclick=async()=>{setCloudStatus('Синхронизация…');t
 window.addEventListener('online',()=>{if(cloudSession){setCloudStatus('Интернет появился. Синхронизируем…');(cloudDirty?cloudSave():cloudPull()).catch(showCloudError)}});
 setCloudUI();
 applyCustomization();
+
+// NEXUS SCHOOL notification preferences and permission preparation.
+const NOTIFY_PREFS_KEY='nexus_notification_preferences_v1';
+function loadNotificationPrefs(){
+  const defaults={before:true,start:true,end:false};
+  try{return {...defaults,...JSON.parse(localStorage.getItem(NOTIFY_PREFS_KEY)||'{}')}}catch(e){return defaults}
+}
+let notificationPrefs=loadNotificationPrefs();
+function saveNotificationPrefs(){
+  notificationPrefs={before:$('notifyBefore').checked,start:$('notifyStart').checked,end:$('notifyEnd').checked};
+  localStorage.setItem(NOTIFY_PREFS_KEY,JSON.stringify(notificationPrefs));
+}
+function setNotificationStatus(message,kind=''){
+  const el=$('notificationStatus');el.textContent=message;el.className='notification-status'+(kind?' '+kind:'');
+}
+function updateNotificationBadge(){
+  if(!('Notification' in window)){$('notificationBadge').textContent='НЕ ПОДДЕРЖИВАЕТСЯ';return}
+  if(Notification.permission==='granted'){$('notificationBadge').textContent='РАЗРЕШЕНО';return}
+  if(Notification.permission==='denied'){$('notificationBadge').textContent='ЗАПРЕЩЕНО';return}
+  $('notificationBadge').textContent='НЕ НАСТРОЕНО';
+}
+async function checkNotificationSupport(){
+  updateNotificationBadge();
+  if(!('serviceWorker' in navigator)){setNotificationStatus('Этот браузер не поддерживает Service Worker. Открой сайт в Safari на iPhone.','warn');return false}
+  if(!('Notification' in window)){setNotificationStatus('Браузер не поддерживает Web Notifications. На iPhone установи сайт на экран «Домой» и открой его оттуда.','warn');return false}
+  if(!('PushManager' in window)){setNotificationStatus('Push API недоступен. На iPhone сначала добавь сайт на экран «Домой» и запусти его с иконки.','warn');return false}
+  try{
+    const reg=await navigator.serviceWorker.ready;
+    if(!reg.pushManager){setNotificationStatus('PushManager недоступен в текущем режиме. Открой установленное приложение с экрана «Домой».','warn');return false}
+    const standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+    if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&!standalone){setNotificationStatus('На iPhone сначала добавь NEXUS SCHOOL на экран «Домой», затем открой именно установленную иконку.','warn');return false}
+    if(Notification.permission==='granted'){
+      setNotificationStatus('Разрешение iPhone уже выдано. Следующий технический этап — создать VAPID-ключи, Push-подписку и серверную отправку через Supabase. Пока автоматические напоминания ещё не отправляются.','good');
+    }else if(Notification.permission==='denied'){
+      setNotificationStatus('Уведомления запрещены в настройках браузера/iOS. Разреши их в настройках уведомлений для NEXUS SCHOOL.','warn');
+    }else{
+      setNotificationStatus('Поддержка обнаружена. Нажми «Подготовить уведомления», чтобы запросить разрешение.','');
+    }
+    return true;
+  }catch(error){setNotificationStatus('Не удалось проверить Service Worker: '+(error.message||error),'warn');return false}
+}
+async function prepareNotifications(){
+  const ok=await checkNotificationSupport();if(!ok)return;
+  if(Notification.permission==='granted')return;
+  if(Notification.permission==='denied'){
+    setNotificationStatus('Разрешение ранее было запрещено. Измени его в настройках сайта/приложения iOS.','warn');return;
+  }
+  try{
+    const permission=await Notification.requestPermission();updateNotificationBadge();
+    if(permission==='granted')setNotificationStatus('Разрешение получено! Отлично. Пока это только разрешение устройства: чтобы уведомления приходили при закрытом сайте, следующим шагом подключим VAPID и Supabase Edge Function.','good');
+    else setNotificationStatus('Разрешение не выдано. Можно включить его позже в настройках устройства.','warn');
+  }catch(error){setNotificationStatus('Не удалось запросить разрешение: '+(error.message||error),'warn')}
+}
+['notifyBefore','notifyStart','notifyEnd'].forEach(id=>{
+  $(id).checked=Boolean(notificationPrefs[id==='notifyBefore'?'before':id==='notifyStart'?'start':'end']);
+  $(id).addEventListener('change',saveNotificationPrefs);
+});
+$('enableNotifications').addEventListener('click',prepareNotifications);
+$('checkNotifications').addEventListener('click',checkNotificationSupport);
+updateNotificationBadge();
+
 if(cloudSession){cloudPull(false).catch(showCloudError);setInterval(()=>{if(cloudSession&&!cloudDirty)cloudPull(false).catch(showCloudError)},45000)}
 $('greeting').textContent=new Date().getHours()<12?'Доброе утро.':new Date().getHours()<18?'Хорошего дня.':'Привет.';
 render();setInterval(render,30000);
