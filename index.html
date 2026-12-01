@@ -12,29 +12,54 @@
 <title>NEXUS SCHOOL</title>
 <style>
 :root{color-scheme:dark;--bg:#080d0b;--panel:#111a16;--panel2:#17231d;--line:#26372e;--green:#71f0a2;--muted:#91a69a;--white:#eff8f1;--orange:#ffc978}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#193b29 0%,var(--bg) 55%);color:var(--white);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 16px calc(28px + env(safe-area-inset-bottom))}
-main{max-width:620px;margin:0 auto}.top{display:flex;justify-content:space-between;align-items:center;padding:18px 2px 22px}.brand{font-weight:900;letter-spacing:2px;font-size:19px}.brand span{color:var(--green)}.version{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:6px 9px;border-radius:20px}
-.date{color:var(--muted);font-size:13px;margin:2px 0 8px}.hello{font-size:28px;font-weight:850;margin:0 0 18px;letter-spacing:-.7px}
-.days{display:flex;gap:7px;overflow:auto;padding:2px 0 14px;scrollbar-width:none}.days button{flex:1;min-width:43px;background:#111a16;border:1px solid var(--line);color:var(--muted);border-radius:13px;padding:10px 5px;font-weight:750}.days button.active{background:var(--green);color:#07120b;border-color:var(--green)}
-.card{background:linear-gradient(145deg,#14221a,#0f1713);border:1px solid var(--line);border-radius:23px;padding:19px;margin:0 0 14px;box-shadow:0 12px 35px #0003}.eyebrow{font-size:11px;color:var(--green);font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.subject{font-size:27px;font-weight:850;margin:10px 0 5px;letter-spacing:-.5px}.meta{color:var(--muted);font-size:13px}.progressrow{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin:20px 0 8px}.track{height:9px;border-radius:20px;background:#26352c;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,#4dcf83,var(--green));border-radius:20px;transition:width .3s}.bigtime{font-size:30px;font-weight:850;margin-top:12px;font-variant-numeric:tabular-nums}
-.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:23px 2px 11px}.sectionhead h2{font-size:17px;margin:0}.sectionhead small{color:var(--muted)}
-.lesson{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:8px}.num{width:34px;height:34px;border-radius:11px;background:var(--panel2);display:grid;place-items:center;color:var(--green);font-weight:850}.lessoninfo{flex:1;min-width:0}.lessonname{font-weight:750}.lessonmeta{color:var(--muted);font-size:12px;margin-top:4px}.empty{color:var(--muted);text-align:center;padding:20px}
-.actions{display:flex;gap:9px;margin:16px 0}.action{flex:1;background:var(--panel);border:1px solid var(--line);color:var(--white);padding:13px;border-radius:14px;font-weight:750}.action.primary{background:var(--green);color:#07120b;border-color:var(--green)}
-.editor{display:none}.editor.open{display:block}.editrow{display:grid;grid-template-columns:1fr 76px;gap:8px;margin:8px 0}.editrow input{width:100%;background:#0a100d;color:var(--white);border:1px solid var(--line);border-radius:11px;padding:11px;font-size:14px;min-width:0}.hint{color:var(--muted);font-size:12px;line-height:1.5}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -20%,#193b29 0%,var(--bg) 55%);color:var(--white);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 16px calc(28px + env(safe-area-inset-bottom))}
+main{max-width:620px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 2px 22px}
+.brand{font-weight:900;letter-spacing:2px;font-size:19px}.brand span{color:var(--green)}
+.version{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:6px 9px;border-radius:20px}
+.date{color:var(--muted);font-size:13px;margin:2px 0 8px}
+.hello{font-size:28px;font-weight:850;margin:0 0 18px;letter-spacing:-.7px}
+.days{display:flex;gap:7px;overflow:auto;padding:2px 0 14px;scrollbar-width:none}
+.days button{flex:1;min-width:43px;background:#111a16;border:1px solid var(--line);color:var(--muted);border-radius:13px;padding:10px 5px;font-weight:750}
+.days button.active{background:var(--green);color:#07120b;border-color:var(--green)}
+.card{background:linear-gradient(145deg,#14221a,#0f1713);border:1px solid var(--line);border-radius:23px;padding:19px;margin:0 0 14px;box-shadow:0 12px 35px #0003}
+.eyebrow{font-size:11px;color:var(--green);font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.subject{font-size:27px;font-weight:850;margin:10px 0 5px;letter-spacing:-.5px}
+.meta{color:var(--muted);font-size:13px}
+.progressrow{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin:20px 0 8px}
+.track{height:9px;border-radius:20px;background:#26352c;overflow:hidden}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#4dcf83,var(--green));border-radius:20px;transition:width .3s}
+.bigtime{font-size:30px;font-weight:850;margin-top:12px;font-variant-numeric:tabular-nums}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:23px 2px 11px}
+.sectionhead h2{font-size:17px;margin:0}.sectionhead small{color:var(--muted)}
+.lesson{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:8px}
+.num{width:34px;height:34px;border-radius:11px;background:var(--panel2);display:grid;place-items:center;color:var(--green);font-weight:850}
+.lessoninfo{flex:1;min-width:0}.lessonname{font-weight:750}.lessonmeta{color:var(--muted);font-size:12px;margin-top:4px}
+.empty{color:var(--muted);text-align:center;padding:20px}
+.actions{display:flex;gap:9px;margin:16px 0}.action{flex:1;background:var(--panel);border:1px solid var(--line);color:var(--white);padding:13px;border-radius:14px;font-weight:750}
+.action.primary{background:var(--green);color:#07120b;border-color:var(--green)}
+.editor{display:none}.editor.open{display:block}
+.editrow{display:grid;grid-template-columns:minmax(0,1fr) 68px auto;gap:7px;margin:8px 0;align-items:center}
+.editrow input{width:100%;background:#0a100d;color:var(--white);border:1px solid var(--line);border-radius:11px;padding:11px;font-size:14px;min-width:0}
+.rowtools{display:flex;gap:4px}.mini{background:#1b2b22;color:var(--white);border:1px solid var(--line);border-radius:9px;padding:9px 10px;font-weight:800}
+.hint{color:var(--muted);font-size:12px;line-height:1.5}
 .cloudline{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .cloudfields{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
-.cloudfields input{width:100%;background:#0a100d;color:var(--white);border:1px solid var(--line);border-radius:11px;padding:12px;font-size:14px}
-.cloudbuttons{display:flex;gap:8px;margin-top:10px}
-.cloudbuttons button{flex:1}
+.cloudfields input,.dateinput{width:100%;background:#0a100d;color:var(--white);border:1px solid var(--line);border-radius:11px;padding:12px;font-size:14px}
+.cloudbuttons{display:flex;gap:8px;margin-top:10px}.cloudbuttons button{flex:1}
 .cloudstatus{font-size:12px;color:var(--muted);line-height:1.45;margin-top:10px}
 .cloudbadge{font-size:11px;color:var(--green);border:1px solid var(--line);border-radius:20px;padding:5px 8px}
+.datecontrols{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin:0 0 12px}
+.dateinput{min-width:0}
+.datehint{font-size:12px;color:var(--muted);margin:0 2px 12px}
 .footer{text-align:center;color:#65796c;font-size:11px;padding:25px 0 8px}
+@media(max-width:390px){.editrow{grid-template-columns:minmax(0,1fr) 58px auto;gap:5px}.mini{padding:9px 7px}}
 </style>
 </head>
 <body><main>
-<header class="top"><div class="brand">NEXUS<span>.</span>SCHOOL</div><div class="version">VERSION 2.0</div></header>
+<header class="top"><div class="brand">NEXUS<span>.</span>SCHOOL</div><div class="version">VERSION 3.0</div></header>
 <div class="date" id="dateLabel"></div><h1 class="hello" id="greeting">Твой учебный день.</h1>
-
 <section class="card" id="cloudCard">
   <div class="cloudline"><div class="eyebrow">NEXUS CLOUD · СИНХРОНИЗАЦИЯ</div><span class="cloudbadge" id="cloudBadge">НЕ ВОЙДЕН</span></div>
   <div id="cloudMessage" class="meta" style="margin-top:9px">Войди или зарегистрируйся, чтобы синхронизировать расписание между сайтом и Scriptable.</div>
@@ -52,6 +77,11 @@ main{max-width:620px;margin:0 auto}.top{display:flex;justify-content:space-betwe
   </div>
   <div class="cloudstatus" id="syncStatus">Расписание пока хранится на этом устройстве. После входа оно будет связано с облаком.</div>
 </section>
+<div class="datecontrols">
+  <input class="dateinput" id="datePicker" type="date" aria-label="Выбрать дату">
+  <button class="action primary" id="todayBtn" type="button">Сегодня</button>
+</div>
+<p class="datehint" id="dateModeHint">Изменения можно задавать отдельно для каждого дня.</p>
 <nav class="days" id="days"></nav>
 <section class="card">
 <div class="eyebrow" id="status">ЗАГРУЗКА</div>
@@ -62,16 +92,20 @@ main{max-width:620px;margin:0 auto}.top{display:flex;justify-content:space-betwe
 <div class="bigtime" id="remaining">--:--</div>
 <div class="meta" id="remainingLabel">до конца урока</div>
 </section>
-<div class="sectionhead"><h2>Дальше по расписанию</h2><small id="dayName"></small></div>
+<div class="sectionhead"><h2>Расписание на день</h2><small id="dayName"></small></div>
 <div id="upcoming"></div>
-<div class="actions"><button class="action" id="editToggle">✎ Изменить расписание</button><button class="action primary" id="todayBtn">Сегодня</button></div>
+<div class="actions"><button class="action" id="editToggle" type="button">✎ Изменить расписание</button></div>
 <section class="card editor" id="editor">
-<div class="eyebrow">РЕДАКТОР</div><h2 style="margin:8px 0 4px">Предметы и кабинеты</h2>
-<p class="hint">Выбери день выше. Изменения сохраняются на этом устройстве. Время уроков задано отдельно и не редактируется в этой версии.</p>
+<div class="eyebrow">РЕДАКТОР · ВЫБРАННАЯ ДАТА</div><h2 style="margin:8px 0 4px">Предметы и кабинеты</h2>
+<p class="hint" id="editorHint">Редактируй список уроков. Удалённые уроки не оставляют пустых окон: следующие автоматически сдвигаются.</p>
 <div id="editRows"></div>
-<button class="action primary" id="saveBtn" style="width:100%;margin-top:10px">Сохранить изменения</button>
+<div class="actions">
+<button class="action" id="addLessonBtn" type="button">＋ Добавить урок</button>
+<button class="action" id="resetDayBtn" type="button">Вернуть шаблон</button>
+</div>
+<button class="action primary" id="saveBtn" style="width:100%;margin-top:4px" type="button">Сохранить изменения</button>
 </section>
-<div class="footer">NEXUS SCHOOL · VERSION 2.0 · NEXUS CLOUD</div>
+<div class="footer">NEXUS SCHOOL · VERSION 3.0 · DYNAMIC SCHEDULE</div>
 </main>
 <script>
 const daysRu=['ПН','ВТ','СР','ЧТ','ПТ','СБ','ВС'];
@@ -85,217 +119,186 @@ const defaults=[
 [['Химия',''],['Биология',''],['Обществознание',''],['Алгебра',''],['Геометрия',''],['Вероятность и статистика','']],
 [['История',''],['Обществознание',''],['Иностранный язык',''],['Русский язык',''],['Литература',''],['Физкультура','']]
 ];
-let data;try{data=JSON.parse(localStorage.getItem('nexus_school_v1'))||defaults.map(x=>x.map(y=>[...y]))}catch(e){data=defaults.map(x=>x.map(y=>[...y]))}
-let selected=new Date().getDay()===0?6:new Date().getDay()-1;
-if(selected>4)selected=4;
 const $=id=>document.getElementById(id);
+const cloneLessons=list=>list.map(x=>[String(x?.[0]??''),String(x?.[1]??'')]);
+function dateKey(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function parseDate(key){const [y,m,d]=key.split('-').map(Number);return new Date(y,m-1,d,12,0,0)}
+function dayIndex(key){const n=parseDate(key).getDay();return n===0?6:n-1}
+let data;
+try{data=JSON.parse(localStorage.getItem('nexus_school_v1'))||defaults.map(cloneLessons)}catch(e){data=defaults.map(cloneLessons)}
+if(!Array.isArray(data))data=defaults.map(cloneLessons);
+for(let i=0;i<5;i++){if(!Array.isArray(data[i]))data[i]=cloneLessons(defaults[i]);else data[i]=cloneLessons(data[i])}
+if(!data[5]||typeof data[5]!=='object'||Array.isArray(data[5]))data[5]={__nexus_meta:'dynamic-v1',overrides:{}};
+if(!data[5].overrides||typeof data[5].overrides!=='object')data[5].overrides={};
+let selectedDate=dateKey(new Date());
+let selected=dayIndex(selectedDate);
+let draftLessons=[];
+function weeklyLessons(key){const d=dayIndex(key);return d<5?cloneLessons(data[d]):[]}
+function hasOverride(key){return Object.prototype.hasOwnProperty.call(data[5].overrides,key)}
+function lessonsFor(key){return hasOverride(key)?cloneLessons(data[5].overrides[key]):weeklyLessons(key)}
+function setOverride(key,lessons){data[5].overrides[key]=cloneLessons(lessons)}
 function save(){
   localStorage.setItem('nexus_school_v1',JSON.stringify(data));
-  if(cloudSession){cloudDirty=true; cloudSave().catch(showCloudError);}
+  if(cloudSession){cloudDirty=true;cloudSave().catch(showCloudError)}
 }
 function minutes(s){let [h,m]=s.split(':').map(Number);return h*60+m}
 function nowMinutes(){let d=new Date();return d.getHours()*60+d.getMinutes()+d.getSeconds()/60}
-function fmt(n){return String(Math.floor(n)).padStart(2,'0')}
+function timesFor(key){const d=dayIndex(key);return d===0||d===3?timesA:timesB}
 function renderDays(){
-$('days').innerHTML='';
-const realDay=new Date().getDay();
-const todayIndex=realDay===0?6:realDay-1;
-daysRu.slice(0,5).forEach((d,i)=>{
-let b=document.createElement('button');
-b.textContent=d+(i===todayIndex?' ·':'');
-b.title=i===todayIndex?'Сегодня':fullDays[i];
-b.className=i===selected?'active':'';
-if(i===todayIndex)b.style.boxShadow='inset 0 -3px 0 #71f0a2';
-b.onclick=()=>{selected=i;render()};
-$('days').append(b)
-})
+  $('days').innerHTML='';
+  const active=dayIndex(selectedDate);
+  daysRu.slice(0,5).forEach((d,i)=>{
+    const b=document.createElement('button');b.textContent=d;b.title=fullDays[i];b.className=i===active?'active':'';
+    b.onclick=()=>{const dt=parseDate(selectedDate);const diff=i-dayIndex(selectedDate);dt.setDate(dt.getDate()+diff);selectDate(dateKey(dt))};
+    $('days').append(b);
+  });
 }
-function renderEditor(){ $('editRows').innerHTML='';data[selected].forEach((item,i)=>{let row=document.createElement('div');row.className='editrow';let a=document.createElement('input');a.value=item[0];a.placeholder='Предмет';a.dataset.i=i;a.dataset.k=0;let b=document.createElement('input');b.value=item[1];b.placeholder='Каб.';b.dataset.i=i;b.dataset.k=1;row.append(a,b);$('editRows').append(row)})}
+function renderEditor(){
+  $('editRows').innerHTML='';
+  draftLessons.forEach((item,i)=>{
+    const row=document.createElement('div');row.className='editrow';
+    const subject=document.createElement('input');subject.value=item[0];subject.placeholder='Предмет';subject.setAttribute('aria-label','Предмет '+(i+1));
+    subject.addEventListener('input',()=>draftLessons[i][0]=subject.value);
+    const room=document.createElement('input');room.value=item[1];room.placeholder='Каб.';room.setAttribute('aria-label','Кабинет '+(i+1));
+    room.addEventListener('input',()=>draftLessons[i][1]=room.value);
+    const tools=document.createElement('div');tools.className='rowtools';
+    const up=document.createElement('button');up.className='mini';up.type='button';up.textContent='↑';up.title='Переместить выше';up.disabled=i===0;
+    up.onclick=()=>{[draftLessons[i-1],draftLessons[i]]=[draftLessons[i],draftLessons[i-1]];renderEditor()};
+    const down=document.createElement('button');down.className='mini';down.type='button';down.textContent='↓';down.title='Переместить ниже';down.disabled=i===draftLessons.length-1;
+    down.onclick=()=>{[draftLessons[i+1],draftLessons[i]]=[draftLessons[i],draftLessons[i+1]];renderEditor()};
+    const del=document.createElement('button');del.className='mini';del.type='button';del.textContent='×';del.title='Удалить урок';
+    del.onclick=()=>{draftLessons.splice(i,1);renderEditor()};
+    tools.append(up,down,del);row.append(subject,room,tools);$('editRows').append(row);
+  });
+}
 function render(){
-renderDays();
-$('dayName').textContent=fullDays[selected];
-$('dateLabel').textContent=new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
-const realDay=new Date().getDay();
-const todayIndex=realDay===0?6:realDay-1;
-const lessons=data[selected],times=selected===0||selected===3?timesA:timesB;
-const isToday=selected===todayIndex;
-const now=nowMinutes();
-let idx=-1,next=0;
-
-if(isToday){
-idx=times.findIndex(t=>now>=minutes(t[0])&&now<minutes(t[1]));
-next=idx>=0?idx+1:times.findIndex(t=>now<minutes(t[0]));
+  selected=dayIndex(selectedDate);
+  $('datePicker').value=selectedDate;
+  renderDays();
+  const date=parseDate(selectedDate);
+  const lessons=lessonsFor(selectedDate);
+  const times=timesFor(selectedDate);
+  const isToday=selectedDate===dateKey(new Date());
+  const isSchoolDay=selected<5;
+  $('dateLabel').textContent=new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(date);
+  $('dayName').textContent=fullDays[selected];
+  $('dateModeHint').textContent=hasOverride(selectedDate)?'Для этой даты установлено отдельное расписание.':'Показан обычный недельный шаблон. Сохрани изменения, чтобы создать отдельный вариант на эту дату.';
+  $('editorHint').textContent=hasOverride(selectedDate)?'Изменяй уроки именно на эту дату. Удалённые уроки не оставляют пустых окон.':'Сейчас показан шаблон '+fullDays[selected].toLowerCase()+'. При сохранении будет создано отдельное расписание только на '+date.toLocaleDateString('ru-RU')+'.';
+  let idx=-1,next=-1;
+  const now=nowMinutes();
+  if(isToday&&isSchoolDay){
+    idx=times.findIndex((t,i)=>i<lessons.length&&now>=minutes(t[0])&&now<minutes(t[1]));
+    next=idx>=0?idx+1:times.findIndex((t,i)=>i<lessons.length&&now<minutes(t[0]));
+  }
+  if(!isSchoolDay||!lessons.length){
+    $('status').textContent='НЕТ ЗАНЯТИЙ';
+    $('currentSubject').textContent='На этот день уроков нет';
+    $('currentMeta').textContent=hasOverride(selectedDate)?'Для этой даты сохранено пустое расписание':'В недельном шаблоне на этот день нет занятий';
+    $('progressLabel').textContent='Расписание';$('percent').textContent='—';$('bar').style.width='0%';$('remaining').textContent='—';$('remainingLabel').textContent='выходной день';
+  }else if(!isToday){
+    $('status').textContent=hasOverride(selectedDate)?'ИЗМЕНЁННОЕ РАСПИСАНИЕ':'ОБЫЧНОЕ РАСПИСАНИЕ';
+    $('currentSubject').textContent='План на '+fullDays[selected].toLowerCase();
+    $('currentMeta').textContent=lessons.length+' уроков · '+(hasOverride(selectedDate)?'есть изменения на эту дату':'по недельному шаблону');
+    $('progressLabel').textContent='Расписание';$('percent').textContent=lessons.length+' уроков';$('bar').style.width='0%';$('remaining').textContent='—';$('remainingLabel').textContent='текущий урок показывается для сегодняшней даты';
+  }else if(idx>=0){
+    const t=times[idx],start=minutes(t[0]),end=minutes(t[1]),pct=Math.max(0,Math.min(100,(now-start)/(end-start)*100)),left=Math.max(0,Math.ceil(end-now));
+    $('status').textContent='СЕЙЧАС ИДЁТ УРОК '+(idx+1);$('currentSubject').textContent=lessons[idx]?.[0]||'Урок';
+    $('currentMeta').textContent=t[0]+' — '+t[1]+(lessons[idx]?.[1]?' · каб. '+lessons[idx][1]:'');
+    $('progressLabel').textContent='Прогресс урока';$('percent').textContent=Math.floor(pct)+'%';$('bar').style.width=pct+'%';$('remaining').textContent=left+' мин';$('remainingLabel').textContent='до конца урока';
+  }else if(next>=0){
+    const t=times[next],wait=Math.max(0,Math.ceil(minutes(t[0])-now));
+    $('status').textContent='СЛЕДУЮЩИЙ УРОК · '+(next+1);$('currentSubject').textContent=lessons[next]?.[0]||'Урок';
+    $('currentMeta').textContent='Начало в '+t[0]+(lessons[next]?.[1]?' · каб. '+lessons[next][1]:'');
+    $('progressLabel').textContent='До начала';$('percent').textContent='—';$('bar').style.width='0%';$('remaining').textContent=wait+' мин';$('remainingLabel').textContent='до начала урока';
+  }else{
+    $('status').textContent='УРОКИ ЗАВЕРШЕНЫ';$('currentSubject').textContent='Можно отдыхать';$('currentMeta').textContent='На сегодня занятия закончились';
+    $('progressLabel').textContent='Учебный день';$('percent').textContent='100%';$('bar').style.width='100%';$('remaining').textContent='✓';$('remainingLabel').textContent='до завтра';
+  }
+  $('upcoming').innerHTML='';
+  let startIndex=isToday?(idx>=0?idx+1:Math.max(0,next)):0;
+  let shown=0;
+  for(let i=startIndex;i<lessons.length;i++){
+    const t=times[i];if(!t)continue;
+    const el=document.createElement('div');el.className='lesson';
+    el.innerHTML='<div class="num">'+(i+1)+'</div><div class="lessoninfo"><div class="lessonname"></div><div class="lessonmeta"></div></div>';
+    el.querySelector('.lessonname').textContent=lessons[i][0]||'Урок';
+    el.querySelector('.lessonmeta').textContent=t[0]+'–'+t[1]+(lessons[i][1]?' · каб. '+lessons[i][1]:'');
+    $('upcoming').append(el);shown++;
+  }
+  if(!shown)$('upcoming').innerHTML='<div class="empty">Больше уроков на этот день нет</div>';
+  if(!$('editor').classList.contains('open'))draftLessons=cloneLessons(lessons);
+  renderEditor();
 }
-if(!isToday){
-const label=selected>todayIndex?'ПРЕДСТОЯЩЕЕ РАСПИСАНИЕ':'РАСПИСАНИЕ ЗА ПРОШЕДШИЙ ДЕНЬ';
-$('status').textContent=label;
-$('currentSubject').textContent=selected>todayIndex?'План на '+fullDays[selected].toLowerCase():'Занятия '+fullDays[selected].toLowerCase()+' завершены';
-$('currentMeta').textContent='Выбран другой день — здесь показано его расписание';
-$('progressLabel').textContent='Расписание';
-$('percent').textContent=lessons.length+' уроков';
-$('bar').style.width='0%';
-$('remaining').textContent='—';
-$('remainingLabel').textContent='текущий урок показывается только для сегодняшнего дня';
-}else if(idx>=0){
-let t=times[idx],start=minutes(t[0]),end=minutes(t[1]),pct=Math.max(0,Math.min(100,(now-start)/(end-start)*100)),left=Math.max(0,Math.ceil(end-now));
-$('status').textContent='СЕЙЧАС ИДЁТ УРОК '+(idx+1);
-$('currentSubject').textContent=lessons[idx]?.[0]||'Урок';
-$('currentMeta').textContent=t[0]+' — '+t[1]+(lessons[idx]?.[1]?' · каб. '+lessons[idx][1]:'');
-$('progressLabel').textContent='Прогресс урока';
-$('percent').textContent=Math.floor(pct)+'%';
-$('bar').style.width=pct+'%';
-$('remaining').textContent=left+' мин';
-$('remainingLabel').textContent='до конца урока';
-}else if(next>=0){
-let t=times[next],wait=Math.max(0,Math.ceil(minutes(t[0])-now));
-$('status').textContent='СЛЕДУЮЩИЙ УРОК · '+(next+1);
-$('currentSubject').textContent=lessons[next]?.[0]||'Урок';
-$('currentMeta').textContent='Начало в '+t[0]+(lessons[next]?.[1]?' · каб. '+lessons[next][1]:'');
-$('progressLabel').textContent='До начала';
-$('percent').textContent='—';
-$('bar').style.width='0%';
-$('remaining').textContent=wait+' мин';
-$('remainingLabel').textContent='до начала урока';
-}else{
-$('status').textContent='УРОКИ ЗАВЕРШЕНЫ';
-$('currentSubject').textContent='Можно отдыхать';
-$('currentMeta').textContent='На сегодня занятия закончились';
-$('progressLabel').textContent='Учебный день';
-$('percent').textContent='100%';
-$('bar').style.width='100%';
-$('remaining').textContent='✓';
-$('remainingLabel').textContent='до завтра';
+function selectDate(key){
+  selectedDate=key;
+  if($('editor').classList.contains('open')){$('editor').classList.remove('open');$('editToggle').textContent='✎ Изменить расписание'}
+  draftLessons=lessonsFor(selectedDate);
+  render();
 }
-$('upcoming').innerHTML='';
-let startIndex;
-if(!isToday)startIndex=0;
-else startIndex=idx>=0?idx+1:Math.max(0,next);
-let shown=0;
-for(let i=startIndex;i<lessons.length&&shown<2;i++){
-let t=times[i],el=document.createElement('div');
-el.className='lesson';
-el.innerHTML='<div class="num">'+(i+1)+'</div><div class="lessoninfo"><div class="lessonname"></div><div class="lessonmeta"></div></div>';
-el.querySelector('.lessonname').textContent=lessons[i][0]||'Урок';
-el.querySelector('.lessonmeta').textContent=t[0]+'–'+t[1]+(lessons[i][1]?' · каб. '+lessons[i][1]:'');
-$('upcoming').append(el);shown++;
-}
-if(!shown)$('upcoming').innerHTML='<div class="empty">Больше уроков на сегодня нет</div>';
-renderEditor();
-}
-$('editToggle').onclick=()=>{$('editor').classList.toggle('open');$('editToggle').textContent=$('editor').classList.contains('open')?'✕ Закрыть редактор':'✎ Изменить расписание'};
-$('saveBtn').onclick=()=>{document.querySelectorAll('#editRows input').forEach(el=>{data[selected][Number(el.dataset.i)][Number(el.dataset.k)]=el.value.trim()});save();render();$('editor').classList.remove('open');$('editToggle').textContent='✎ Изменить расписание'};
-$('todayBtn').onclick=()=>{let d=new Date().getDay();selected=d===0?4:Math.min(d-1,4);render()};
-
-// NEXUS CLOUD configuration: public publishable key only; protected by Supabase Auth + RLS.
+$('datePicker').addEventListener('change',()=>{if(!$('datePicker').value)return;selectDate($('datePicker').value)});
+$('todayBtn').onclick=()=>selectDate(dateKey(new Date()));
+$('editToggle').onclick=()=>{$('editor').classList.toggle('open');$('editToggle').textContent=$('editor').classList.contains('open')?'✕ Закрыть редактор':'✎ Изменить расписание';draftLessons=cloneLessons(lessonsFor(selectedDate));renderEditor()};
+$('addLessonBtn').onclick=()=>{draftLessons.push(['','']);renderEditor()};
+$('resetDayBtn').onclick=()=>{if(hasOverride(selectedDate)){delete data[5].overrides[selectedDate];save();draftLessons=lessonsFor(selectedDate);render();}else{draftLessons=weeklyLessons(selectedDate);renderEditor()}};
+$('saveBtn').onclick=()=>{setOverride(selectedDate,draftLessons.filter(x=>x[0].trim()||x[1].trim()));save();render();$('editor').classList.remove('open');$('editToggle').textContent='✎ Изменить расписание'};
+function ensureMeta(){if(!data[5]||typeof data[5]!=='object'||Array.isArray(data[5]))data[5]={__nexus_meta:'dynamic-v1',overrides:{}};if(!data[5].overrides)data[5].overrides={};}
 const SUPABASE_URL='https://kchnwwbhrllskcylxxzf.supabase.co';
 const SUPABASE_KEY='sb_publishable_F4IpzqB3jgkkQCHULH-xEg_R61HvjPX';
-let cloudSession=null, cloudDirty=false, lastCloudUpdated='';
+let cloudSession=null,cloudDirty=false,lastCloudUpdated='';
 try{cloudSession=JSON.parse(localStorage.getItem('nexus_cloud_session')||'null')}catch(e){}
 function setCloudStatus(message){$('syncStatus').textContent=message}
 function showCloudError(error){setCloudStatus('Ошибка синхронизации: '+(error?.message||String(error)))}
 function setCloudUI(){
-  const signed=!!cloudSession;
-  $('cloudBadge').textContent=signed?'ПОДКЛЮЧЕНО':'НЕ ВОЙДЕН';
-  $('cloudMessage').textContent=signed?'Аккаунт подключён. Изменения расписания синхронизируются с NEXUS CLOUD.':'Войди или зарегистрируйся, чтобы синхронизировать расписание между сайтом и Scriptable.';
-  $('authFields').style.display=signed?'none':'grid';
-  $('authButtons').style.display=signed?'none':'flex';
-  $('signedButtons').style.display=signed?'flex':'none';
+ const signed=!!cloudSession;$('cloudBadge').textContent=signed?'ПОДКЛЮЧЕНО':'НЕ ВОЙДЕН';
+ $('cloudMessage').textContent=signed?'Аккаунт подключён. Изменения расписания синхронизируются с NEXUS CLOUD.':'Войди или зарегистрируйся, чтобы синхронизировать расписание между сайтом и Scriptable.';
+ $('authFields').style.display=signed?'none':'grid';$('authButtons').style.display=signed?'none':'flex';$('signedButtons').style.display=signed?'flex':'none';
 }
 async function authCall(path,body){
-  const r=await fetch(SUPABASE_URL+path,{method:'POST',headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
-  const j=await r.json().catch(()=>({}));
-  if(!r.ok)throw new Error(j.msg||j.message||j.error_description||j.error||('HTTP '+r.status));
-  return j;
+ const r=await fetch(SUPABASE_URL+path,{method:'POST',headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
+ const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.msg||j.message||j.error_description||j.error||('HTTP '+r.status));return j;
 }
-function storeSession(s){
-  cloudSession={...s,expires_at:s.expires_at||(Math.floor(Date.now()/1000)+(s.expires_in||3600))};
-  localStorage.setItem('nexus_cloud_session',JSON.stringify(cloudSession));
-  setCloudUI();
-}
+function storeSession(s){cloudSession={...s,expires_at:s.expires_at||(Math.floor(Date.now()/1000)+(s.expires_in||3600))};localStorage.setItem('nexus_cloud_session',JSON.stringify(cloudSession));setCloudUI()}
 async function ensureCloudSession(){
-  if(!cloudSession?.access_token)throw new Error('Сначала войди в аккаунт.');
-  if((cloudSession.expires_at||0)>Math.floor(Date.now()/1000)+60)return cloudSession;
-  if(!cloudSession.refresh_token)throw new Error('Сессия истекла. Войди снова.');
-  const fresh=await authCall('/auth/v1/token?grant_type=refresh_token',{refresh_token:cloudSession.refresh_token});
-  storeSession(fresh);return cloudSession;
+ if(!cloudSession?.access_token)throw new Error('Сначала войди в аккаунт.');
+ if((cloudSession.expires_at||0)>Math.floor(Date.now()/1000)+60)return cloudSession;
+ if(!cloudSession.refresh_token)throw new Error('Сессия истекла. Войди снова.');
+ const fresh=await authCall('/auth/v1/token?grant_type=refresh_token',{refresh_token:cloudSession.refresh_token});storeSession(fresh);return cloudSession;
 }
 async function cloudRequest(path,options={}){
-  const s=await ensureCloudSession();
-  const r=await fetch(SUPABASE_URL+path,{...options,headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+s.access_token,'Content-Type':'application/json',...(options.headers||{})}});
-  const body=await r.json().catch(()=>null);
-  if(!r.ok)throw new Error(body?.message||body?.hint||body?.details||('HTTP '+r.status));
-  return body;
+ const s=await ensureCloudSession();
+ const r=await fetch(SUPABASE_URL+path,{...options,headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+s.access_token,'Content-Type':'application/json',...(options.headers||{})}});
+ const body=await r.json().catch(()=>null);if(!r.ok)throw new Error(body?.message||body?.hint||body?.details||('HTTP '+r.status));return body;
 }
 async function cloudSave(){
-  if(!cloudSession||!navigator.onLine)return;
-  const s=await ensureCloudSession();
-  const stamp=new Date().toISOString();
-  await cloudRequest('/rest/v1/nexus_schedules?on_conflict=owner_id',{
-    method:'POST',
-    headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},
-    body:JSON.stringify({owner_id:s.user.id,schedule:data,updated_at:stamp})
-  });
-  lastCloudUpdated=stamp;cloudDirty=false;
-  setCloudStatus('Синхронизировано · '+new Date(stamp).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}));
+ if(!cloudSession||!navigator.onLine)return;ensureMeta();
+ const s=await ensureCloudSession(),stamp=new Date().toISOString();
+ await cloudRequest('/rest/v1/nexus_schedules?on_conflict=owner_id',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({owner_id:s.user.id,schedule:data,updated_at:stamp})});
+ lastCloudUpdated=stamp;cloudDirty=false;setCloudStatus('Синхронизировано · '+new Date(stamp).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}));
 }
 async function cloudPull(force=false){
-  if(!cloudSession||!navigator.onLine)return;
-  const s=await ensureCloudSession();
-  const rows=await cloudRequest('/rest/v1/nexus_schedules?select=schedule,updated_at&owner_id=eq.'+encodeURIComponent(s.user.id),{method:'GET'});
-  if(rows&&rows.length){
-    const row=rows[0];
-    if(force||(!cloudDirty&&(!lastCloudUpdated||row.updated_at>lastCloudUpdated))){
-      if(row.schedule&&Array.isArray(row.schedule)){
-        data=row.schedule;localStorage.setItem('nexus_school_v1',JSON.stringify(data));render();
-      }
-    }
-    lastCloudUpdated=row.updated_at||lastCloudUpdated;
-    setCloudStatus('Облако проверено · '+new Date(row.updated_at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}));
-  }else{
-    await cloudSave();
-    setCloudStatus('Расписание этого устройства сохранено в NEXUS CLOUD.');
+ if(!cloudSession||!navigator.onLine)return;
+ const s=await ensureCloudSession();
+ const rows=await cloudRequest('/rest/v1/nexus_schedules?select=schedule,updated_at&owner_id=eq.'+encodeURIComponent(s.user.id),{method:'GET'});
+ if(rows&&rows.length){
+  const row=rows[0];
+  if(force||(!cloudDirty&&(!lastCloudUpdated||row.updated_at>lastCloudUpdated))){
+   if(row.schedule&&Array.isArray(row.schedule)){data=row.schedule;for(let i=0;i<5;i++)if(!Array.isArray(data[i]))data[i]=cloneLessons(defaults[i]);ensureMeta();localStorage.setItem('nexus_school_v1',JSON.stringify(data));render()}
   }
+  lastCloudUpdated=row.updated_at||lastCloudUpdated;setCloudStatus('Облако проверено · '+new Date(row.updated_at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}));
+ }else{await cloudSave();setCloudStatus('Расписание этого устройства сохранено в NEXUS CLOUD.')}
 }
 async function completeLogin(result){
-  if(!result.access_token){
-    setCloudStatus('Регистрация отправлена. Проверь почту и подтверди адрес, затем войди.');
-    return;
-  }
-  storeSession(result);
-  try{await cloudPull(true);setCloudStatus('Вход выполнен. Расписание подключено к облаку.');}
-  catch(e){showCloudError(e);}
+ if(!result.access_token){setCloudStatus('Регистрация отправлена. Проверь почту и подтверди адрес, затем войди.');return}
+ storeSession(result);try{await cloudPull(true);setCloudStatus('Вход выполнен. Расписание подключено к облаку.')}catch(e){showCloudError(e)}
 }
-$('signupBtn').onclick=async()=>{
-  const email=$('cloudEmail').value.trim(),password=$('cloudPassword').value;
-  if(!email||password.length<6){setCloudStatus('Введи email и пароль длиной не менее 6 символов.');return;}
-  setCloudStatus('Создаём аккаунт…');
-  try{const r=await authCall('/auth/v1/signup',{email,password});await completeLogin(r);}
-  catch(e){showCloudError(e);}
-};
-$('loginBtn').onclick=async()=>{
-  const email=$('cloudEmail').value.trim(),password=$('cloudPassword').value;
-  if(!email||!password){setCloudStatus('Введи email и пароль.');return;}
-  setCloudStatus('Выполняем вход…');
-  try{const r=await authCall('/auth/v1/token?grant_type=password',{email,password});await completeLogin(r);}
-  catch(e){showCloudError(e);}
-};
-$('logoutBtn').onclick=()=>{
-  cloudSession=null;localStorage.removeItem('nexus_cloud_session');cloudDirty=false;setCloudUI();
-  setCloudStatus('Вы вышли. Локальное расписание осталось на устройстве.');
-};
-$('syncBtn').onclick=async()=>{
-  setCloudStatus('Синхронизация…');
-  try{if(cloudDirty)await cloudSave();else await cloudPull(true);}
-  catch(e){showCloudError(e);}
-};
+$('signupBtn').onclick=async()=>{const email=$('cloudEmail').value.trim(),password=$('cloudPassword').value;if(!email||password.length<6){setCloudStatus('Введи email и пароль длиной не менее 6 символов.');return}setCloudStatus('Создаём аккаунт…');try{const r=await authCall('/auth/v1/signup',{email,password});await completeLogin(r)}catch(e){showCloudError(e)}};
+$('loginBtn').onclick=async()=>{const email=$('cloudEmail').value.trim(),password=$('cloudPassword').value;if(!email||!password){setCloudStatus('Введи email и пароль.');return}setCloudStatus('Выполняем вход…');try{const r=await authCall('/auth/v1/token?grant_type=password',{email,password});await completeLogin(r)}catch(e){showCloudError(e)}};
+$('logoutBtn').onclick=()=>{cloudSession=null;localStorage.removeItem('nexus_cloud_session');cloudDirty=false;setCloudUI();setCloudStatus('Вы вышли. Локальное расписание осталось на устройстве.')};
+$('syncBtn').onclick=async()=>{setCloudStatus('Синхронизация…');try{if(cloudDirty)await cloudSave();else await cloudPull(true)}catch(e){showCloudError(e)}};
 window.addEventListener('online',()=>{if(cloudSession){setCloudStatus('Интернет появился. Синхронизируем…');(cloudDirty?cloudSave():cloudPull()).catch(showCloudError)}});
 setCloudUI();
-if(cloudSession){
-  cloudPull(false).catch(e=>{showCloudError(e);});
-  setInterval(()=>{if(cloudSession&&!cloudDirty)cloudPull(false).catch(showCloudError)},45000);
-}
-
+if(cloudSession){cloudPull(false).catch(showCloudError);setInterval(()=>{if(cloudSession&&!cloudDirty)cloudPull(false).catch(showCloudError)},45000)}
 $('greeting').textContent=new Date().getHours()<12?'Доброе утро.':new Date().getHours()<18?'Хорошего дня.':'Привет.';
 render();setInterval(render,30000);
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
 </script></body></html>
