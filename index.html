@@ -74,7 +74,6 @@ main{max-width:620px;margin:0 auto}
 .swatch{width:38px;height:38px;border-radius:50%;border:3px solid transparent;box-shadow:0 0 0 1px var(--line);padding:0}
 .swatch.active{outline:2px solid var(--white);outline-offset:3px}
 .setting-note{font-size:12px;color:var(--muted);line-height:1.45;margin-top:12px}
-
 </style>
 </head>
 <body><main>
@@ -125,9 +124,6 @@ main{max-width:620px;margin:0 auto}
 </div>
 <button class="action primary" id="saveBtn" style="width:100%;margin-top:4px" type="button">Сохранить изменения</button>
 </section>
-
-<section class="card settings-card" id="settingsCard">
-  <div class="cloudline"><div><div class="eyebrow">NEXUS CUSTOMIZATION</div><h2 style="margin:7px 0 0;font-size:19px">Оформление</h2></div><span class="cloudbadge">НАСТРОЙКИ</span></div>
   <div class="setting-label">ТЕМА</div>
   <div class="settings-grid">
     <button class="theme-choice active" type="button" data-theme-choice="dark">🌙 Тёмная</button>
@@ -258,31 +254,30 @@ function render(){
   const now=nowMinutes();
   if(isToday&&isSchoolDay){
     idx=times.findIndex((t,i)=>i<lessons.length&&now>=minutes(t[0])&&now<minutes(t[1]));
-    next=idx>=0?idx+1:times.findIndex((t,i)=>i<lessons.length&&now<minutes(t[0]));
+        next=times.findIndex((t,i)=>i<lessons.length&&minutes(t[0])>now);
   }
-  if(!isSchoolDay||!lessons.length){
-    $('status').textContent='НЕТ ЗАНЯТИЙ';
-    $('currentSubject').textContent='На этот день уроков нет';
-    $('currentMeta').textContent=hasOverride(selectedDate)?'Для этой даты сохранено пустое расписание':'В недельном шаблоне на этот день нет занятий';
-    $('progressLabel').textContent='Расписание';$('percent').textContent='—';$('bar').style.width='0%';$('remaining').textContent='—';$('remainingLabel').textContent='выходной день';
-  }else if(!isToday){
-    $('status').textContent=hasOverride(selectedDate)?'ИЗМЕНЁННОЕ РАСПИСАНИЕ':'ОБЫЧНОЕ РАСПИСАНИЕ';
-    $('currentSubject').textContent='План на '+fullDays[selected].toLowerCase();
-    $('currentMeta').textContent=lessons.length+' уроков · '+(hasOverride(selectedDate)?'есть изменения на эту дату':'по недельному шаблону');
-    $('progressLabel').textContent='Расписание';$('percent').textContent=lessons.length+' уроков';$('bar').style.width='0%';$('remaining').textContent='—';$('remainingLabel').textContent='текущий урок показывается для сегодняшней даты';
-  }else if(idx>=0){
-    const t=times[idx],start=minutes(t[0]),end=minutes(t[1]),pct=Math.max(0,Math.min(100,(now-start)/(end-start)*100)),left=Math.max(0,Math.ceil(end-now));
-    $('status').textContent='СЕЙЧАС ИДЁТ УРОК '+(idx+1);$('currentSubject').textContent=lessons[idx]?.[0]||'Урок';
-    $('currentMeta').textContent=t[0]+' — '+t[1]+(lessons[idx]?.[1]?' · каб. '+lessons[idx][1]:'');
-    $('progressLabel').textContent='Прогресс урока';$('percent').textContent=Math.floor(pct)+'%';$('bar').style.width=pct+'%';$('remaining').textContent=left+' мин';$('remainingLabel').textContent='до конца урока';
-  }else if(next>=0){
-    const t=times[next],wait=Math.max(0,Math.ceil(minutes(t[0])-now));
-    $('status').textContent='СЛЕДУЮЩИЙ УРОК · '+(next+1);$('currentSubject').textContent=lessons[next]?.[0]||'Урок';
-    $('currentMeta').textContent='Начало в '+t[0]+(lessons[next]?.[1]?' · каб. '+lessons[next][1]:'');
-    $('progressLabel').textContent='До начала';$('percent').textContent='—';$('bar').style.width='0%';$('remaining').textContent=wait+' мин';$('remainingLabel').textContent='до начала урока';
+  if(isToday&&isSchoolDay){
+    if(idx>=0){
+      const t=times[idx],start=minutes(t[0]),end=minutes(t[1]);
+      const pct=Math.min(100,Math.max(0,(now-start)/(end-start)*100));
+      const left=Math.max(0,Math.ceil(end-now));
+      $('status').textContent='СЕЙЧАС ИДЁТ УРОК '+(idx+1);$('currentSubject').textContent=lessons[idx]?.[0]||'Урок';
+      $('currentMeta').textContent=t[0]+' — '+t[1]+(lessons[idx]?.[1]?' · каб. '+lessons[idx][1]:'');
+      $('progressLabel').textContent='Прогресс урока';$('percent').textContent=Math.floor(pct)+'%';$('bar').style.width=pct+'%';$('remaining').textContent=left+' мин';$('remainingLabel').textContent='до конца урока';
+    }else if(next>=0){
+      const t=times[next],wait=Math.max(0,Math.ceil(minutes(t[0])-now));
+      $('status').textContent='СЛЕДУЮЩИЙ УРОК · '+(next+1);$('currentSubject').textContent=lessons[next]?.[0]||'Урок';
+      $('currentMeta').textContent='Начало в '+t[0]+(lessons[next]?.[1]?' · каб. '+lessons[next][1]:'');
+      $('progressLabel').textContent='До начала';$('percent').textContent='—';$('bar').style.width='0%';$('remaining').textContent=wait+' мин';$('remainingLabel').textContent='до начала урока';
+    }else{
+      $('status').textContent='УРОКИ ЗАВЕРШЕНЫ';$('currentSubject').textContent='Можно отдыхать';$('currentMeta').textContent='На сегодня занятия закончились';
+      $('progressLabel').textContent='Учебный день';$('percent').textContent='100%';$('bar').style.width='100%';$('remaining').textContent='✓';$('remainingLabel').textContent='до завтра';
+    }
   }else{
-    $('status').textContent='УРОКИ ЗАВЕРШЕНЫ';$('currentSubject').textContent='Можно отдыхать';$('currentMeta').textContent='На сегодня занятия закончились';
-    $('progressLabel').textContent='Учебный день';$('percent').textContent='100%';$('bar').style.width='100%';$('remaining').textContent='✓';$('remainingLabel').textContent='до завтра';
+    $('status').textContent=isSchoolDay?'РАСПИСАНИЕ НА ВЫБРАННУЮ ДАТУ':'ВЫХОДНОЙ';
+    $('currentSubject').textContent=isSchoolDay?'Выбран другой день':'Можно отдыхать';
+    $('currentMeta').textContent=isSchoolDay?'Текущее время не применяется к выбранной дате':'На этот день занятий нет';
+    $('progressLabel').textContent='Учебный день';$('percent').textContent='—';$('bar').style.width='0%';$('remaining').textContent='—';$('remainingLabel').textContent='';
   }
   $('upcoming').innerHTML='';
   let startIndex=isToday?(idx>=0?idx+1:Math.max(0,next)):0;
