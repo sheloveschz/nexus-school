@@ -5,7 +5,7 @@
   "display": "standalone",
   "background_color": "#080d0b",
   "theme_color": "#080d0b",
-  "description": "Умное расписание для 10А",
+  "description": "Умное расписание для 10А с облачной синхронизацией",
   "icons": [
     {
       "src": "icon.svg",
